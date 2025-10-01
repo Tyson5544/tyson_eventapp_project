@@ -1,0 +1,17 @@
+{% extends "eventapp/base.html" %}
+{% block title %}Upcoming Events{% endblock %}
+{% block content %}
+<h1 style="text-align:center">Upcoming Events</h1>
+<div class="events-grid">
+  {% for e in events %}
+    <div class="card">
+      <h2><a href="{% url 'event_detail' e.pk %}">{{ e.title }}</a></h2>
+      <p>{{ e.date|date:"M d, Y H:i" }} — {{ e.location }}</p>
+      <p>{{ e.description|truncatechars:120 }}</p>
+      <p><a href="{% url 'event_detail' e.pk %}">See details →</a></p>
+    </div>
+  {% empty %}
+    <p>No events available.</p>
+  {% endfor %}
+</div>
+{% endblock %}

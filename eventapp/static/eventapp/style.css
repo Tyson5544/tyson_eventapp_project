@@ -1,0 +1,134 @@
+/* eventapp/static/eventapp/style.css */
+
+/* Background image (full screen) */
+.page-bg {
+  position: fixed;
+  inset: 0;
+  background: url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1740&q=80") center/cover no-repeat fixed;
+  filter: saturate(0.95) contrast(1);
+  z-index: 0;
+}
+
+/* Overlay to put a white translucent layer on top of the image */
+.overlay {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;      /* center horizontally */
+  justify-content: flex-start;
+  background: rgba(255,255,255,0.90); /* white, slightly translucent */
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+
+/* Header */
+.site-header {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center; /* brand centered */
+}
+.site-header .brand{
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: #0b66ff;
+  text-decoration: none;
+}
+
+/* main container width control */
+.container {
+  width: 100%;
+  max-width: 1100px;
+}
+
+/* page title style */
+.container h1 {
+  text-align: center;
+  margin: 0 0 18px;
+  font-size: 1.6rem;
+  color: #222;
+}
+
+/* Grid for event cards */
+.events-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+/* Each event card */
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 8px 22px rgba(17,17,17,0.07);
+  transition: transform .18s ease, box-shadow .18s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 160px;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(17,17,17,0.12);
+}
+.card h2 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  color: #0b66ff;
+}
+.card .meta {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 10px;
+}
+.card p {
+  margin: 0 0 12px;
+  color: #333;
+  line-height: 1.35;
+}
+
+/* buttons / links */
+.card a.button, .card a {
+  display: inline-block;
+  text-decoration: none;
+  background: #0b66ff;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.card a.link {
+  background: transparent;
+  color: #0b66ff;
+  font-weight: 600;
+}
+
+/* registration form */
+form {
+  max-width: 560px;
+  margin: 0 auto;
+}
+form label { display:block; margin:8px 0 4px; color:#333; font-weight:600; }
+form input, form textarea {
+  width:100%;
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid #ddd;
+  box-sizing:border-box;
+}
+form button {
+  margin-top:12px;
+  background:#0b66ff; border:none; color:white; padding:10px 14px; border-radius:8px; cursor:pointer;
+}
+
+/* small screens: center everything */
+@media (max-width:640px){
+  .overlay { padding: 24px 12px; }
+  .container h1 { font-size: 1.25rem; }
+}

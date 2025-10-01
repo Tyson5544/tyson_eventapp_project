@@ -1,0 +1,10 @@
+{% extends "eventapp/base.html" %}
+{% block title %}{{ event.title }}{% endblock %}
+{% block content %}
+<h1>{{ event.title }}</h1>
+<p><strong>Date:</strong> {{ event.date|date:"M d, Y H:i" }}</p>
+<p><strong>Location:</strong> {{ event.location }}</p>
+<p>{{ event.description }}</p>
+<a href="{% url 'register' event.pk %}">Register for this event</a> |
+<a href="{% url 'event_list' %}">Back to events</a>
+{% endblock %}

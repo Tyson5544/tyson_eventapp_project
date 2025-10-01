@@ -1,0 +1,6 @@
+{% extends "eventapp/base.html" %}
+{% block content %}
+<h1>Thank you, {{ registration.name }}!</h1>
+<p>You registered for <strong>{{ event.title }}</strong>.</p>
+<p><a href="{% url 'event_list' %}">Back to events</a></p>
+{% endblock %}
